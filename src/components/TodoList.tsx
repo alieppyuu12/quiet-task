@@ -13,7 +13,7 @@ export function TodoList({ todos, onToggle, onRemove }: Props) {
   }
 
   return (
-    <ul style={{ marginTop: 20 }}>
+    <ul className="todo-list">
       {todos.map(todo => (
         <TodoItem
           key={todo.id}
