@@ -1,5 +1,5 @@
 import type { Todo } from '../types/todo'
-import { TodoItem } from './Todoitem'
+import { TodoItem } from './TodoItem'
 
 type Props = {
   todos: Todo[]

@@ -1,151 +1,237 @@
-/* ===== THEME VARIABLES ===== */
+/* =====================================================
+   QUIET TASK — SUPABASE DARK THEME (NO PURPLE)
+   Phase 6.5 FINAL
+   ===================================================== */
+
 :root {
-  --bg: #0b0f14;
-  --surface: #11161d;
-  --border: #1f2937;
+  /* Backgrounds */
+  --bg-main: #020617;
+  --bg-surface: #020617;
+  --bg-surface-alt: #030712;
 
-  --text: #e5e7eb;
-  --text-muted: #9ca3af;
+  /* Borders */
+  --border-main: #1f2937;
 
-  --accent: #3ecf8e;
-  --accent-hover: #2fb47c;
-  --accent-soft: rgba(62, 207, 142, 0.15);
+  /* Text */
+  --text-primary: #e5e7eb;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+
+  /* Accent (Supabase green, minimal use) */
+  --accent: #22c55e;
+  --accent-soft: rgba(34, 197, 94, 0.15);
+
+  /* Danger */
+  --danger: #ef4444;
 }
 
+/* =====================================================
+   GLOBAL
+   ===================================================== */
 
+* {
+  box-sizing: border-box;
+}
 
-/* ===== GLOBAL ===== */
+html,
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  transition: background 0.3s, color 0.3s;
+  padding: 0;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-/* ===== APP ===== */
-.app {
-  max-width: 480px;
-  margin: 60px auto;
-  background: var(--surface);
-  padding: 24px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
 }
 
-/* ===== HEADER ===== */
-.app-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
+/* =====================================================
+   LAYOUT
+   ===================================================== */
+
+main {
+  background: var(--bg-main);
 }
 
-.app h1 {
-  margin: 0;
-  font-size: 24px;
+/* =====================================================
+   SIDEBAR
+   ===================================================== */
+
+aside {
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-main);
 }
 
-/* ===== TOGGLE ===== */
-.theme-toggle {
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  padding: 6px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.theme-toggle:hover {
-  color: var(--text);
-}
-
-/* ===== FORM ===== */
-.todo-form {
-  display: flex;
-  gap: 8px;
-}
-
-.todo-input {
-  flex: 1;
-  padding: 10px 12px;
-  font-size: 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
+aside button {
   background: transparent;
-  color: var(--text);
-}
-
-.todo-input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-/* ===== BUTTON ===== */
-.todo-add {
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: none;
-  background: var(--accent);
-  color: white;
+  border: 1px solid var(--border-main);
+  border-radius: 6px;
+  padding: 6px 8px;
   cursor: pointer;
 }
 
-.todo-add:hover {
-  background: var(--accent-hover);
+aside button:hover {
+  background: var(--bg-surface-alt);
 }
 
-/* ===== FILTER ===== */
-.filters {
-  margin-top: 16px;
-  display: flex;
-  gap: 8px;
-}
+/* =====================================================
+   PAGE ITEM (SIDEBAR)
+   ===================================================== */
 
-.filter-btn {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-muted);
+.page-item {
+  padding: 6px 8px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 13px;
 }
 
-.filter-btn.active {
+.page-item:hover {
+  background: var(--bg-surface-alt);
+}
+
+.page-item.active {
   background: var(--accent-soft);
   color: var(--accent);
+  font-weight: 600;
+}
+
+/* =====================================================
+   TITLES
+   ===================================================== */
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 24px 0;
+}
+
+h1:hover {
+  opacity: 0.9;
+}
+
+/* =====================================================
+   INPUTS
+   ===================================================== */
+
+input[type='text'],
+input[type='checkbox'],
+select {
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+input[type='text']::placeholder {
+  color: var(--text-faint);
+}
+
+input:focus-visible {
+  outline: none;
+}
+
+/* =====================================================
+   BLOCK EDITOR
+   ===================================================== */
+
+.block {
+  position: relative;
+}
+
+.block:hover .block-toolbar {
+  opacity: 1;
+}
+
+.block-toolbar {
+  opacity: 0;
+  transition: opacity 0.1s ease;
+  color: var(--text-faint);
+}
+
+.block-toolbar span:hover {
+  color: var(--text-primary);
+}
+
+/* =====================================================
+   TODO
+   ===================================================== */
+
+input[type='checkbox'] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* =====================================================
+   DATABASE VIEW
+   ===================================================== */
+
+ul {
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  list-style: none;
+  border-bottom: 1px solid var(--border-main);
+}
+
+li:hover {
+  background: var(--bg-surface-alt);
+}
+
+select {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+select:focus {
   border-color: var(--accent);
 }
 
-/* ===== LIST ===== */
-.todo-list {
-  margin-top: 20px;
-  padding: 0;
-  list-style: none;
+/* =====================================================
+   SLASH MENU
+   ===================================================== */
+
+.slash-menu {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
-.todo-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 4px;
-  border-bottom: 1px solid var(--border);
-}
-
-.todo-title {
+.slash-menu-item {
+  padding: 8px 12px;
   cursor: pointer;
 }
 
-.todo-title.completed {
-  text-decoration: line-through;
-  color: var(--text-muted);
+.slash-menu-item:hover,
+.slash-menu-item.active {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
-.todo-remove {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #ef4444;
+/* =====================================================
+   SCROLLBAR (SUBTLE)
+   ===================================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
 }
