@@ -1,10 +1,25 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Todo } from '../types/todo'
+
+const STORAGE_KEY = 'quiet-task.todos'
 
 export function useTodos() {
   const [todos, setTodos] = useState<Todo[]>([])
 
+  useEffect(() => {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (raw) {
+      setTodos(JSON.parse(raw))
+    }
+  }, [])
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
+  }, [todos])
+
   function addTodo(title: string) {
+    if (!title.trim()) return
+
     const newTodo: Todo = {
       id: crypto.randomUUID(),
       title,
