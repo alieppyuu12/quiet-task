@@ -21,7 +21,6 @@ export function DatabaseTable({
 
   return (
     <div>
-      {/* HEADER */}
       <div
         style={{
           display: 'grid',
@@ -39,7 +38,6 @@ export function DatabaseTable({
         ))}
       </div>
 
-      {/* ROWS */}
       {rows.map(row => (
         <div
           key={row.id}
@@ -52,10 +50,8 @@ export function DatabaseTable({
             cursor: 'pointer',
           }}
         >
-          {/* TITLE */}
           <div>{row.title}</div>
 
-          {/* PROPERTIES */}
           {Object.entries(schema).map(([key, def]) => {
             const value = row.properties?.[key]?.value ?? ''
 
@@ -82,23 +78,31 @@ export function DatabaseTable({
             }
 
             if (def.type === 'date') {
-              return (
+            const raw = row.properties?.[key]
+
+            const dateValue =
+                raw && raw.type === 'date' && typeof raw.value === 'number'
+                ? new Date(raw.value).toISOString().slice(0, 10)
+                : ''
+
+            return (
                 <input
-                  key={key}
-                  type="date"
-                  value={value || ''}
-                  onChange={e =>
+                key={key}
+                type="date"
+                value={dateValue}
+                onChange={e =>
                     onUpdateProperty(row.id, key, {
-                      type: 'date',
-                      value: e.target.value
+                    type: 'date',
+                    value: e.target.value
                         ? Date.parse(e.target.value)
                         : null,
                     })
-                  }
-                  onClick={e => e.stopPropagation()}
+                }
+                onClick={e => e.stopPropagation()}
                 />
-              )
+            )
             }
+
 
             return <div key={key} />
           })}
