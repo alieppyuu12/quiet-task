@@ -1,8 +1,16 @@
 export type PropertyValue =
-  | { type: 'text'; value: string }
-  | { type: 'select'; value: string }
-  | { type: 'date'; value: number | null }
-  | { type: 'relation'; value: string[] }
+  | {
+      type: 'select'
+      value: string
+    }
+  | {
+      type: 'date'
+      value: number | null
+    }
+  | {
+      type: 'text'
+      value: string
+    }
 
 export type DatabaseSchemaProperty =
   | {
@@ -11,4 +19,7 @@ export type DatabaseSchemaProperty =
     }
   | {
       type: 'date'
+    }
+  | {
+      type: 'text'
     }
