@@ -1,0 +1,34 @@
+.database {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.database-header {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.database-header button {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: white;
+  cursor: pointer;
+}
+
+.database-header button.active {
+  background: #111827;
+  color: white;
+}
+
+.database-content {
+  flex: 1;
+  padding: 16px;
+}
+
+.database-placeholder {
+  opacity: 0.6;
+}

@@ -1,0 +1,26 @@
+.app-shell {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.app-sidebar {
+  width: 260px;
+  border-right: 1px solid #e5e7eb;
+}
+
+.app-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.app-header {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app-content-inner {
+  padding: 16px;
+  height: calc(100% - 56px);
+  overflow: auto;
+}

@@ -1,0 +1,39 @@
+.home {
+  padding: 64px;
+  color: #fff;
+}
+
+.home-empty {
+  opacity: 0.6;
+}
+
+.home-spacer {
+  height: 240px;
+}
+
+.home-hint {
+  font-size: 14px;
+}
+
+.home-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.home-title {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.home-card {
+  height: 80px;
+  background: #111;
+  border-radius: 8px;
+}

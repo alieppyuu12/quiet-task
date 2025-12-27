@@ -1,0 +1,39 @@
+.page {
+  padding: 64px;
+  color: #fff;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.page-title {
+  font-size: 40px;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  width: 100%;
+}
+
+.page-toolbar {
+  display: flex;
+  gap: 8px;
+}
+
+.page-toolbar button {
+  background: transparent;
+  border: 1px solid #333;
+  color: #aaa;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.page-content {
+  min-height: 300px;
+}
